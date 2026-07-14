@@ -16,7 +16,7 @@ import com.examly.springapp.model.Blog;
 import com.examly.springapp.service.BlogService;
 
 @RestController
-@RequestMapping("api/blogs")
+@RequestMapping("/api/blogs")
 public class BlogController {
     @Autowired
     private BlogService service;
@@ -45,11 +45,11 @@ public class BlogController {
         return service.updateBlog(id, blog);
     }
 
-    // @DeleteMapping("/{id}")
-    // public void deleteBlog(@PathVariable Long id)
-    // {
-    //     service.deleteBlog(id);
-    // }
+    @DeleteMapping("/{id}")
+    public void deleteBlog(@PathVariable Long id)
+    {
+        service.deleteBlog(id);
+    }
 
 
 }

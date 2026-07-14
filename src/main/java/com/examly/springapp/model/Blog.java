@@ -4,22 +4,24 @@ import java.util.List;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
+import jakarta.persistence.Table;
 
 @Entity
+@Table( name = "blogs")
 public class Blog {
     @Id
     private Long id;
     private String title;
-    private String contents;
+    private String content;
     private List<String> tags;
     public Blog()
     {
         
     }
-    public Blog(Long id, String title, String contents, List<String> tags) {
+    public Blog(Long id, String title, String content, List<String> tags) {
         this.id = id;
         this.title = title;
-        this.contents = contents;
+        this.content = content;
         this.tags = tags;
     }
     public Long getId() {
@@ -34,11 +36,11 @@ public class Blog {
     public void setTitle(String title) {
         this.title = title;
     }
-    public String getContents() {
-        return contents;
+    public String getContent() {
+        return content;
     }
-    public void setContents(String contents) {
-        this.contents = contents;
+    public void setContents(String content) {
+        this.content = content;
     }
     public List<String> getTags() {
         return tags;

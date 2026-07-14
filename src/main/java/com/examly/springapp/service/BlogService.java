@@ -31,11 +31,15 @@ public class BlogService {
 
         if (oldBlog != null){
             oldBlog.setTitle(blog.getTitle());
-            oldBlog.setContents(blog.getContents());;
+            oldBlog.setContents(blog.getContent());
             oldBlog.setTags(blog.getTags());
             return repo.save(oldBlog);
         }
         return null;
+    }
+    public void deleteBlog(Long id)
+    {
+        repo.deleteById(id);
     }
 
 }
